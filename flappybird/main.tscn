@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bf2qa8xpdeo8i"]
+
+[ext_resource type="Script" uid="uid://bq4xewy61h1in" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://el0r153pgw0n" path="res://flappy_bird_assets/bg.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cmean6bndhnqw" path="res://pipe.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bqeb7br0unuvx" path="res://bird.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cfa63tepr07xa" path="res://ground.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node" unique_id=1812142262]
+script = ExtResource("1_h2yge")
+pipe_scene = ExtResource("2_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051731660]
+texture = ExtResource("1_ig7tw")
+offset = Vector2(432, 384)
+
+[node name="Bird" parent="." unique_id=1838347650 instance=ExtResource("3_1bvp3")]
+
+[node name="ground" parent="." unique_id=787699387 instance=ExtResource("4_1bvp3")]
+
+[node name="Timer" type="Timer" parent="." unique_id=1626771916]
+wait_time = 1.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
